@@ -1,0 +1,12 @@
+---
+import Site from '../layouts/Site.astro';
+import Bio from '../components/Bio.astro';
+import Ideas from '../components/Ideas.astro';
+---
+<Site>
+  <Bio />
+  <section id="fun-ideas">
+    <h2><a href="/fun-ideas/">Fun Ideas</a></h2>
+    <Ideas limit={3} />
+  </section>
+</Site>

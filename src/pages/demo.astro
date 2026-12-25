@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import Site from '../layouts/Site.astro';
+
+const demos = (await getCollection('posts', post => post.data.category === 'demo'))
+  .sort((a,b) => b.data.date.localeCompare(a.data.date));
+const previews = import.meta.glob<string>('../../posts/*/preview.svg', {
+  eager: true, query: '?raw', import: 'default'
+});
+---
+<Site title="Playground">
+  <section id="demo">
+    <h1>Playground</h1>
+    <div class="entries">
+      {demos.map(({id, data}) => (
+        <a class="entry" href={'/' + id + '/'}>
+          <div class="preview" aria-hidden="true" set:html={previews['../../posts/' + id + '/preview.svg'] ?? '∑'} />
+          <h2>{data.title}</h2>
+          <p>{data.summary}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</Site>

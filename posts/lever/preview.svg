@@ -1,0 +1,10 @@
+<svg viewBox="0 0 320 150">
+  <path class="guide" d="M42 90H278"/>
+  <path d="M137 123L160 90L183 123ZM122 123H198"/>
+  <g transform="rotate(-9 160 90)">
+    <path stroke-width="4" d="M40 90H280"/>
+    <path d="M80 90V96M120 90V96M200 90V96M240 90V96"/>
+    <path class="solid" d="M64 56H96V88H64ZM212 40H260V88H212Z"/>
+  </g>
+  <circle cx="160" cy="90" r="4" fill="var(--paper)"/>
+</svg>

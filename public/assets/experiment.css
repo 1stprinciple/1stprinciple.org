@@ -1,0 +1,40 @@
+@import url('theme.css');
+* { box-sizing:border-box }
+body, main {
+  margin:0; height:100dvh; display:flex; flex-direction:column;
+  background:var(--tint); color:#222723; font:15px var(--sans);
+}
+/* Mafs uses a fixed design grid. Fit it to the available space above the controls. */
+.diagram { flex:1; min-height:0; container-type:size; display:grid; place-items:center }
+.MafsView {
+  --mafs-fg:currentColor;
+  --mafs-line-stroke-dash-style:5 5;
+  width:100% !important;
+  height:100% !important;
+  display:grid;
+  place-items:center;
+}
+.MafsView svg { width:100cqw !important; height:auto; max-height:100cqh; display:block }
+text { fill:currentColor; font:16px var(--sans); text-anchor:middle; stroke:none }
+.line { stroke:currentColor; fill:none; stroke-width:2.4; stroke-linejoin:round; stroke-linecap:round }
+.controls { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:12px 5% 16px; border-top:1px solid #20201e21 }
+button { background:var(--accent); color:white; font:inherit; border:none; padding:0 15px; height:42px; border-radius:5px; cursor:pointer; white-space:nowrap }
+button:hover { filter:brightness(1.15) }
+label { flex:1; min-width:0; display:block; font-size:14px }
+output { font-variant-numeric:tabular-nums }
+label output { float:right; font-weight:bold }
+input { display:block; width:100%; margin:3px 0 0; accent-color:var(--accent); cursor:pointer; height:26px }
+@media(max-width:300px) { body,label,button {font-size:13px} button {padding:0 9px} }
+
+.highlight { fill:var(--accent); font-weight:bold }
+.weight { fill:white; font-weight:bold; user-select:none }
+.draggable { touch-action:none; cursor:grab }
+.draggable:active { cursor:grabbing }
+.controls:has(.actions) { flex-wrap:wrap; row-gap:4px; padding:8px 5% 12px }
+.actions { display:flex; width:100%; align-items:center; gap:8px }
+.actions label { display:flex; align-items:center; gap:6px }
+.actions input { width:17px; height:17px; margin:0 }
+.actions button { height:36px; padding:0 12px; min-width:68px }
+#reset { background:transparent; color:var(--accent); border:1px solid }
+@media(max-width:330px) { .actions button { min-width:54px; padding:0 7px } }
+@media(prefers-reduced-motion:no-preference) { .rotate { transition:transform .18s } }

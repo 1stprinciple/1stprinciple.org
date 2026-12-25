@@ -1,0 +1,22 @@
+---
+const name = '1stprinciple.org';
+const { title } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? title + ' · ' + name : name}</title>
+    <link rel="stylesheet" href="/assets/site.css" />
+    {Astro.props.resizeArtifact && <script is:inline defer src="/assets/site.js"></script>}
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">{name}</a>
+      <nav><a href="/demo/">Playground</a><a href="/fun-ideas/">Fun Ideas</a><a href="/about/">About</a></nav>
+    </header>
+    <main><slot /></main>
+    <footer><a href="#top">Back to top ↑</a></footer>
+  </body>
+</html>

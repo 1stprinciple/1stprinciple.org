@@ -1,0 +1,13 @@
+:root[data-theme="light"] {
+  color-scheme:light;
+  --bg:var(--paper);
+  --surface:#fffefa;
+  --ink:var(--site-ink);
+  --ink2:var(--site-muted);
+  --muted:var(--site-muted);
+  --border:var(--rule);
+  --s1:var(--blue);
+  --display:var(--heading);
+  --text:var(--sans);
+}
+body { margin:0; display:flow-root; background:var(--paper); color:var(--ink); font-family:var(--sans) }

@@ -1,0 +1,24 @@
+{
+  "name": "1stprinciple.org",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "predev": "node prepare-assets.mjs",
+    "prebuild": "npm run check:scenes && node prepare-assets.mjs",
+    "check:scenes": "tsc -p tsconfig.scenes.json"
+  },
+  "dependencies": {
+    "astro": "6.1.9"
+  },
+  "devDependencies": {
+    "esbuild": "^0.27.7",
+    "mafs": "^0.21.0",
+    "preact": "^10.29.8",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.9.3"
+  }
+}

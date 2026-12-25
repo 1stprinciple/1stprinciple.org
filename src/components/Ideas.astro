@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+
+const { limit } = Astro.props;
+const Heading = limit ? 'h3' : 'h2';
+const ideas = (await getCollection('posts', post => post.data.category === 'fun-ideas'))
+  .sort((a,b) => b.data.date.localeCompare(a.data.date))
+  .slice(0, limit);
+---
+{ideas.map(({id, data}) => (
+  <a class="entry" href={'/' + id + '/'}>
+    <time datetime={data.date}>{data.date}</time>
+    <div><Heading>{data.title}</Heading><p>{data.summary}</p></div>
+  </a>
+))}

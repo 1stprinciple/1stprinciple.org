@@ -1,0 +1,7 @@
+<svg viewBox="0 0 320 150">
+  <path d="M35 120H285"/>
+  <path class="accent" stroke-dasharray="5 5" d="M50 120Q160 -60 270 120"/>
+  <path d="M50 120L83 66L71 70M83 66L85 78"/>
+  <path class="guide" d="M215 52.5V120"/>
+  <circle class="solid" cx="215" cy="52.5" r="8"/>
+</svg>
